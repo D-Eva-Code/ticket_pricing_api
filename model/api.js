@@ -1,9 +1,13 @@
 const axios = require('axios');
 const newcp = require('../connection/connection');
+const dotenv = require('dotenv');
 
+const path = require('path')
+
+dotenv.config({ path :  path.resolve( __dirname , '../.env')})
 
 async function getCurrentWeather(location) {
-    const apiKey = '70b3ad89b79658105df3eae94467b384';
+    const apiKey = process.env.weather_api_key;
     const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${location}&appid=${apiKey}&units=metric`; // Example with OpenWeatherMap
 
     try {
