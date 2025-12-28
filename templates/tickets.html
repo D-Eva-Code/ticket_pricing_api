@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Travel Ticket</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .ticket {
+            border: 2px solid #333;
+            padding: 20px;
+            width: 400px;
+        }
+        h2 {
+            text-align: center;
+        }
+        p {
+            margin: 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <h2>Travel Ticket</h2>
+        <p><strong>Ticket Number:</strong> {{ticket_number}}</p>
+        <p><strong>Passenger Name:</strong> {{name}}</p>
+        <p><strong>From:</strong> {{from}}</p>
+        <p><strong>To:</strong> {{to}}</p>
+        <p><strong>Weather:</strong> {{weather}}</p>
+        <p><strong>Fare:</strong> ₦{{price}}</p>
+    </div>
+</body>
+</html>

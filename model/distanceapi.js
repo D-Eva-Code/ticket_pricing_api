@@ -24,8 +24,8 @@ async function getDistanceInKm(start, end) {
 }
 
 // Example usage
-getDistanceInKm('Lagos, Nigeria', 'Nairobi, Kenya').then(result => {
-    console.log(`Distance: ${result.distanceKm} km, Duration: ${result.duration}`);
-});
+// getDistanceInKm('Lagos, Nigeria', 'Nairobi, Kenya').then(result => {
+//     console.log(`Distance: ${result.distanceKm} km, Duration: ${result.duration}`);
+// });
 
 module.exports = { getDistanceInKm };

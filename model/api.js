@@ -49,11 +49,31 @@ console.log(locationName, temp, description, humidity);
 }
 
 // getCurrentWeather('Berger, Lagos Nigeria');
+function generateTicketNumber() {
+const ticketnumber = Math.random().toString(36).substring(2, 10).toUpperCase();
+return "TCK-" + ticketnumber;
+}
 
-async function ticketprice(title, description, ticket_status, start_location, end_location,price) {
+async function ticketprice(title, description, ticket_status, start_location, end_location,price, passenger_id) {
     try{
-    const [ticket]= await newcp.newPool.query( 'INSERT INTO tickets (title, description, ticket_status, start_location, end_location, price) VALUES (?, ?, ?, ?, ?,?)',
-        [title, description, ticket_status,start_location, end_location,price]);
+        let ticket_number;
+        let inserted = false;
+        while(!inserted){
+            ticket_number = generateTicketNumber();
+
+            try{
+                
+            const [ticket]= await newcp.newPool.query( 'INSERT INTO tickets (ticket_number, title, description, ticket_status, start_location, end_location, price, passenger_id) VALUES (?, ?, ?, ?, ?,?, ?,?)',
+                [ ticket_number, title, description, ticket_status,start_location, end_location,price, passenger_id]);
+                inserted = true;
+            }
+            catch (err) {
+                        // ER_DUP_ENTRY = duplicate ticket_number
+                        if (err.code !== "ER_DUP_ENTRY") {
+                            throw err;
+                        }
+                    }
+        }
     return {success:true, status:200};
     
     }
@@ -62,4 +82,22 @@ async function ticketprice(title, description, ticket_status, start_location, en
         return {success:false, status:500};
     }
 }
-module.exports = { getCurrentWeather, ticketprice };
+
+
+async function getpassengerandticketdetails(){
+    try{
+        const [rows]= await newcp.newPool.query(
+            `SELECT p.p_name, t.ticket_number, t.start_location, t.end_location, t.price
+            FROM passengers p
+            JOIN tickets t ON p.passenger_id = t.passenger_id limit 1;`
+        );
+        return rows[0];
+        // console.log(rows[0]);
+    }
+    catch(err){
+        console.log(err.message);
+        return [];
+    }
+}
+// getpassengerandticketdetails();
+module.exports = { getCurrentWeather, ticketprice, getpassengerandticketdetails };
